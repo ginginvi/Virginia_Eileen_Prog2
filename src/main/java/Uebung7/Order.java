@@ -35,6 +35,10 @@ public class Order {
         return quantity * product.getPrice();
     }
 
+    /**
+     * Methode ermöglicht die änderung des Status der Order.
+     * @param status der Status der Order
+     */
     public void setStatus(status status){
         this.status = status;
     }
