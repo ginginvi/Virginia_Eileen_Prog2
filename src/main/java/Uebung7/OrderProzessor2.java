@@ -22,10 +22,10 @@ public class OrderProzessor2 extends Thread {
             //System.out.println("Die Order: "+order.getOrderId() + " mit dem Produkt: " +order.getProduct().getName() + " konnte nicht abgeschlossen werden.");
             System.out.println("Problem: "+e.getMessage());
             try {
+                order.setStatus(status.FAILED);
                 throw new OrderProcessingException("Die Order: " + order.getOrderId() + " mit dem Produkt: " + order.getProduct().getName() + " konnte nicht abgeschlossen werden.");
             }catch (OrderProcessingException ope){
                 System.out.println("Die Order: "+order.getOrderId() + " mit dem Produkt: " +order.getProduct().getName() + " konnte nicht abgeschlossen werden.");
-                order.setStatus(status.FAILED);
             }
         }
     }
