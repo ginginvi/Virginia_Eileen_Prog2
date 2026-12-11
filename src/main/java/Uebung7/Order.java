@@ -1,6 +1,8 @@
 package Uebung7;
 
 
+import Uebung7.exceptions.OrderProcessingException;
+
 /**
  * Diese Klasse erstellt ein Objekt für Order.
  * @author eileen
@@ -39,7 +41,7 @@ public class Order {
      * Methode ermöglicht die änderung des Status der Order.
      * @param status der Status der Order
      */
-    public void setStatus(status status){
+    public void setStatus(status status) {
         this.status = status;
     }
 
