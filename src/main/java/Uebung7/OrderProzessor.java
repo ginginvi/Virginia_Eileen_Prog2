@@ -3,9 +3,9 @@ package Uebung7;
 import Uebung7.exceptions.OrderProcessingException;
 import Uebung7.exceptions.OutOfStockException;
 
-public class OrderProzessor2 extends Thread {
+public class OrderProzessor extends Thread {
     private Order order;
-    public OrderProzessor2 (Order order) {   //Konstruktor ist neuer Thread
+    public OrderProzessor(Order order) {   //Konstruktor ist neuer Thread
         this.order = order;
     }
 
@@ -23,9 +23,9 @@ public class OrderProzessor2 extends Thread {
             System.out.println("Problem: "+e.getMessage());
             try {
                 order.setStatus(status.FAILED);
-                throw new OrderProcessingException("Die Order: " + order.getOrderId() + " mit dem Produkt: " + order.getProduct().getName() + " konnte nicht abgeschlossen werden.");
+                throw new OrderProcessingException("");
             }catch (OrderProcessingException ope){
-                System.out.println("Die Order: "+order.getOrderId() + " mit dem Produkt: " +order.getProduct().getName() + " konnte nicht abgeschlossen werden.");
+                System.out.println("Die Order: "+order.getOrderId() + " mit dem Produkt: " +order.getProduct().getName() + " ,konnte nicht abgeschlossen werden.");
             }
         }
     }

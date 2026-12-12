@@ -10,8 +10,8 @@ public class maintest {
 
         Product p2 = new Product(2, "Burger", 20.0, 4);
         Order o2 = new Order(2, p2, 4, status.NEW);
-        Thread op1 = new OrderProzessor2(o2);
-        Thread op2 = new OrderProzessor2(o2);
+        Thread op1 = new OrderProzessor(o2);
+        Thread op2 = new OrderProzessor(o2);
         op1.start();
         op2.start();
     }
