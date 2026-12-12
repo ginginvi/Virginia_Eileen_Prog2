@@ -29,12 +29,34 @@ public class OrderProcessorTest {
     //Test für Fehlerfall nicht genügen Lagerbestand
     @Test
     @org.junit.jupiter.api.Order(2)
-    void testUnsuccessfulOrderProcessing() throws InterruptedException, OutOfStockException {
+    void testUnsuccessfulOrderProcessing() throws InterruptedException {
         Product product = new Product(11, "Seaweed", 1.66, 4);
-        Order order = new Order(1, product, 5, status.NEW);
+        Order order = new Order(2, product, 5, status.NEW);
         OrderProzessor process = new OrderProzessor(order);
         process.start();
         process.join();
         assertEquals(status.FAILED, order.getStatus());
+    }
+
+    @Test
+    @org.junit.jupiter.api.Order(3)
+    void testParallelOrders() throws InterruptedException, OutOfStockException {
+        Product product = new Product(11, "Seaweed", 1.66, 10);
+        Product product2 = new Product(10, "Lebkuchen", 1.66, 10);
+        Order order1 = new Order(3, product, 5, status.NEW);
+        Order order2 = new Order(4, product2, 5, status.NEW);
+        Order order3 = new Order(5, product, 7, status.NEW);
+        OrderProzessor process1 = new OrderProzessor(order1);
+        OrderProzessor process2 = new OrderProzessor(order2);
+        OrderProzessor process3 = new OrderProzessor(order3);
+        process1.start();
+        process2.start();
+        process3.start();
+        process1.join();
+        process2.join();
+        process3.join();
+        assertEquals(status.COMPLETED, order1.getStatus());
+        assertEquals(status.COMPLETED, order2.getStatus());
+        assertEquals(status.FAILED, order3.getStatus());
     }
 }

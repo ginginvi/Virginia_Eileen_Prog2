@@ -16,7 +16,7 @@ public class OrderProzessor extends Thread {
             Thread.sleep(2000);
             order.getProduct().reduceStock(order.getQuantity());
             order.setStatus(status.COMPLETED);
-            System.out.println("Order completed"); //nur zum testen
+            //System.out.println("Order completed"); //nur zum testen
         }catch(OutOfStockException | InterruptedException e){
             //order.setStatus(status.FAILED);
             //System.out.println("Die Order: "+order.getOrderId() + " mit dem Produkt: " +order.getProduct().getName() + " konnte nicht abgeschlossen werden.");
@@ -25,8 +25,11 @@ public class OrderProzessor extends Thread {
                 order.setStatus(status.FAILED);
                 throw new OrderProcessingException("");
             }catch (OrderProcessingException ope){
-                System.out.println("Die Order: "+order.getOrderId() + " mit dem Produkt: " +order.getProduct().getName() + " ,konnte nicht abgeschlossen werden.");
+                System.out.println("Die Order: "+order.getOrderId() + " mit dem Produkt: " +order.getProduct().getName() + ", konnte nicht abgeschlossen werden.");
             }
+        }
+        if(order.getStatus() == status.COMPLETED){
+            System.out.println("Order " +order.getOrderId()+" completed");
         }
     }
 }
