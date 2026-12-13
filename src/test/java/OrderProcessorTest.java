@@ -5,14 +5,22 @@ import Uebung7.exceptions.OrderProcessingException;
 import Uebung7.exceptions.OutOfStockException;
 import Uebung7.status;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Es wird die OrderProcessorKlasse getestet.
+ */
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class OrderProcessorTest {
+    /**
+     * Als erstes wird gebrüft, ob eine Order erfolgreich abgearbeitet werden kann.
+     * @throws InterruptedException
+     */
     @Test
     @org.junit.jupiter.api.Order(1) //muss aussgeschrieben werden kurz @Order funktioniert nicht komplett, da wir eine eigene Klasse Order haben
     void testSuccessfulOrderProcessing() throws InterruptedException {
@@ -25,7 +33,10 @@ public class OrderProcessorTest {
         assertEquals(5, product.getStockQuantity());
     }
 
-
+    /**
+     * Im 2.Test wird geprüft, wie mit fehlgeschlagenen bestellungen umgegangen wird.
+     * @throws InterruptedException
+     */
     //Test für Fehlerfall nicht genügen Lagerbestand
     @Test
     @org.junit.jupiter.api.Order(2)
@@ -38,9 +49,13 @@ public class OrderProcessorTest {
         assertEquals(status.FAILED, order.getStatus());
     }
 
+    /**
+     * Im 3.Test wird gezeigt, dass mehrere Orders parallel laufen können.
+     * @throws InterruptedException
+     */
     @Test
     @org.junit.jupiter.api.Order(3)
-    void testParallelOrders() throws InterruptedException, OutOfStockException {
+    void testParallelOrders() throws InterruptedException {
         Product product = new Product(11, "Seaweed", 1.66, 10);
         Product product2 = new Product(10, "Lebkuchen", 1.66, 10);
         Order order1 = new Order(3, product, 5, status.NEW);
