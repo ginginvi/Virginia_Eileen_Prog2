@@ -49,6 +49,7 @@ public class OrderProcessorTest {
         process.start();
         process.join();
         assertEquals(status.FAILED, order.getStatus());
+        assertEquals(4, product.getStockQuantity());
     }
 
     /**
