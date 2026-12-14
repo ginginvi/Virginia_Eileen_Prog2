@@ -14,12 +14,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Es wird die OrderProcessorKlasse getestet.
+ * @author virginiaduering + eileenkoch
+ * @version 1
  */
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class OrderProcessorTest {
     /**
      * Als erstes wird gebrüft, ob eine Order erfolgreich abgearbeitet werden kann.
-     * @throws InterruptedException
+     * @throws InterruptedException wird geworfen, wenn prozess unterbrochen wird während dem join.
      */
     @Test
     @org.junit.jupiter.api.Order(1) //muss aussgeschrieben werden kurz @Order funktioniert nicht komplett, da wir eine eigene Klasse Order haben
@@ -35,7 +37,7 @@ public class OrderProcessorTest {
 
     /**
      * Im 2.Test wird geprüft, wie mit fehlgeschlagenen bestellungen umgegangen wird.
-     * @throws InterruptedException
+     * @throws InterruptedException wird geworfen, wenn prozess unterbrochen wird während dem join.
      */
     //Test für Fehlerfall nicht genügen Lagerbestand
     @Test
@@ -51,7 +53,7 @@ public class OrderProcessorTest {
 
     /**
      * Im 3.Test wird gezeigt, dass mehrere Orders parallel laufen können.
-     * @throws InterruptedException
+     * @throws InterruptedException wird geworfen, wenn prozess unterbrochen wird während dem join.
      */
     @Test
     @org.junit.jupiter.api.Order(3)
